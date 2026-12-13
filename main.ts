@@ -12,6 +12,11 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// Postmark Odyssey entrypoint: hands the static deckbuilder in game/ plus its four
+// screenshots to the grader and writes the dossier the judge reads.
+const ENTRY_TITLE = 'Postmark Odyssey';
+const ENTRY_GENRE = 'roguelike deckbuilder';
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,6 +48,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${ENTRY_TITLE} (${ENTRY_GENRE}): dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
